@@ -33,7 +33,7 @@ check: paper lint test
 ci-docker:
 	docker run --rm -v "$(CURDIR):/project" -w /project \
 		-e UV_PROJECT_ENVIRONMENT=/tmp/venv \
-		python:3.13 bash -c "apt-get update && apt-get install -y latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern && pip install uv && make restore check"
+		python:3.13 bash -c "apt-get update && apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra lmodern && pip install uv && make restore check"
 
 clean:
 	cd ms && latexmk -C main.tex
