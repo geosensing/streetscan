@@ -14,7 +14,7 @@ SHA-256 hash before any analysis.
 | `raw/streetview_funnel.csv`, `raw/streetview_selection.csv` | Counts at each step from eligible road segments to annotated images, by city and by road class | `geosensing/streetsight`, `notebooks/outputs/v2/` |
 | `raw/streetsense_segments.csv` | One row per sampled major-road segment in Bangkok, Jakarta, Lagos, Wayne County (Michigan) and Dhaka: whether Street View had an image and, where coded, potholes, cracks, litter, paved sidewalk and clear markings | `geosensing/streetsense`, `data/geo_sample_out/` and `data/mturk/` |
 | `raw/noise_readings.csv` | 465 sound-meter readings in Delhi, 28 April to 16 May 2026: minimum and maximum dB in the window, position, time, stop number, traffic-stop and traffic-jam flags, road class | `geosensing/soundscape`, `data/rider/export-2026-05-24/noise_logs.csv` joined to `output/rider/readings.json` |
-| `raw/air_readings.csv` | 98 PM2.5 and CO2 readings on the same Delhi routes | `geosensing/streetaqi`, `src/streetaqi/data/delhi_readings.parquet` |
+| `raw/air_readings.csv` | 98 PM2.5 and CO2 readings on the same Delhi routes | `geosensing/streetaqi`, `data/release/delhi_readings.parquet` |
 
 ## What was left out
 
