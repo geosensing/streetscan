@@ -227,9 +227,7 @@ def noise_readings():
 
 
 def air_readings():
-    data = pd.read_parquet(
-        STREETAQI / "src" / "streetaqi" / "data" / "delhi_readings.parquet"
-    )
+    data = pd.read_parquet(STREETAQI / "data" / "release" / "delhi_readings.parquet")
     columns = [
         "id",
         "day",
