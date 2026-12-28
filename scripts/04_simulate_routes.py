@@ -1,7 +1,7 @@
 """Check that a route sample is a probability sample with a computable design.
 
 A city is a grid of streets. Points are drawn at random, a routing rule turns
-them into a ride, and a camera saves frames on a timer. The claim to check is
+them into a ride, and Poisson frame counts match a timer in expectation. We check
 that a stretch of road is photographed at a rate proportional to m / v, where
 m is how often the routing rule sends the rider along it, averaged over draws,
 and v is the speed there. If so, weighting a frame by v / m recovers the

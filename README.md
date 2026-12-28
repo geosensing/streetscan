@@ -10,14 +10,14 @@ Researchers measure streets with cameras and sensors: who is visible in public, 
 
 ## Data and research design
 
-The frame is the road network from OpenStreetMap, cut into 500-meter segments. [geo-sampling](https://github.com/geosensing/geo-sampling) draws the sample, [allocator](https://github.com/geosensing/allocator) groups sampled points into field routes, and [geoestimate](https://github.com/geosensing/geoestimate) produces estimates and standard errors.
+The frame is the road network from OpenStreetMap, cut into segments with a target length of 500 meters. [geo-sampling](https://github.com/geosensing/geo-sampling) draws the sample, [allocator](https://github.com/geosensing/allocator) groups sampled points into field routes, and [geoestimate](https://github.com/geosensing/geoestimate) produces estimates and standard errors.
 
 The applications fall into two designs.
 
 - **Point samples.** The unit observed is the unit drawn: Street View images at sampled segments. Road condition in Bangkok, Jakarta, Lagos and Wayne County, Michigan ([streetsense](https://github.com/geosensing/streetsense)); women's share of pedestrians in Mumbai, Navi Mumbai and Delhi ([streetsight](https://github.com/geosensing/streetsight)).
 - **Route samples.** A rider travels between sampled points and the instrument observes the route: video frames cut at fixed time intervals in Mumbai, Navi Mumbai, Delhi and Bangalore ([streetscope](https://github.com/geosensing/streetscope)), and sound-meter and air-monitor readings in Delhi ([soundscape](https://github.com/geosensing/soundscape), [streetaqi](https://github.com/geosensing/streetaqi)).
 
-Route samples are reported three ways: as collected, weighted by the rider's speed (which turns a per-minute sample into a per-meter one), and also reweighted so road classes have their share in the drawn sample. A simulation with a known truth checks the estimators.
+Video estimates are reported three ways: as collected, weighted by the rider's speed (which turns a per-minute sample into a per-meter one), and also reweighted so road classes have their share in the drawn sample. We report planned noise readings as collected and reweighted by road class, and air readings as collected in the field. A simulation with a known truth checks the video estimators.
 
 ## Key findings
 
@@ -27,7 +27,7 @@ Drawing points at random is not enough when the instrument rides between them. I
 
 Across cities and weightings, women are 18% to 28% of pedestrians.
 
-A route sample is still a probability sample. A stretch of road is photographed at a rate proportional to how often the routing rule sends the rider along it, divided by the rider's speed there; weighting by the inverse of that rate is unbiased, and reweighting by road class approximates it. Within road classes, frames beside sampled points and frames on the way between them show similar shares of women.
+A route sample can be a probability sample. With a randomly started timer, weighting each frame by speed divided by the expected number of passes gives unbiased estimates of totals if that expectation is known and positive on every street. We could not replay the riders' routes, so we approximate these weights by road class. The timer argument does not cover stops chosen by the rider. Within road classes, frames beside sampled points and frames on the way between them show similar shares of women.
 
 ## Reproduce
 

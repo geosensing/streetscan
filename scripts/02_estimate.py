@@ -312,7 +312,7 @@ def noise():
 
 def air():
     """Route sample: PM2.5 and CO2 readings on the same Delhi itineraries."""
-    readings = read_raw("air_readings.csv")
+    readings = read_raw("air_readings.csv").query("field_reading")
     rows = delhi_sensor_rows(readings, None, "air", ["pm25"], {})
     rows += delhi_sensor_rows(
         readings[readings["co2_qc_pass"]], None, "air", ["co2"], {}
