@@ -68,6 +68,7 @@ def test_clean_noise_orders_values_and_drops_duplicates():
         [
             {**row, "min_db": 84.1, "max_db": 60.7, "road_type": "residential"},
             {**row, "min_db": 84.1, "max_db": 60.7, "road_type": "residential"},
+            {**row, "min_db": 60.7, "max_db": 84.1, "road_type": "residential"},
             {**row, "min_db": np.nan, "max_db": np.nan, "road_type": None},
         ]
     )

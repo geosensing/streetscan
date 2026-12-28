@@ -2,8 +2,8 @@
 
 The city is invented. Road classes differ in women's share, in crowding, and
 in speed; within a class, crowded segments are slower. A point sample observes
-drawn segments. A route sample rides mostly big roads and cuts a frame every
-fixed interval, so it sees slow, crowded stretches of big roads too often.
+drawn segments. A route sample rides mostly big roads and draws Poisson frame counts
+in proportion to travel time, so it sees slow, crowded stretches too often.
 The question is which estimator recovers the city's share and whether its
 interval covers the truth as often as it claims.
 """

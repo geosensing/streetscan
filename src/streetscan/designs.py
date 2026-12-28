@@ -87,16 +87,13 @@ def clean_noise(noise):
     One reading was entered twice with minimum and maximum reversed, and two
     rows the rider marked "Duplicate" carry no values.
     """
-    noise = (
-        noise.dropna(subset=["min_db", "max_db"])
-        .drop_duplicates(
-            ["day", "itinerary_id", "latitude", "longitude", "min_db", "max_db"]
-        )
-        .copy()
-    )
+    noise = noise.dropna(subset=["min_db", "max_db"]).copy()
     low = np.minimum(noise["min_db"], noise["max_db"])
     high = np.maximum(noise["min_db"], noise["max_db"])
     noise["min_db"], noise["max_db"] = low, high
+    noise = noise.drop_duplicates(
+        ["day", "itinerary_id", "latitude", "longitude", "min_db", "max_db"]
+    ).copy()
     noise["road_class"] = road_class(noise["road_type"])
     return noise
 
@@ -123,11 +120,10 @@ def network_weight(data, by, shares, weight):
 def shift_interval(data, by, shares, cluster, numerator, denominator, seed, reps=2000):
     """How far reweighting to the road network moves a ratio, with an interval.
 
-    The two estimates share frames, so their difference is far less variable
-    than either. Clusters are resampled whole and both are recomputed.
+    Resample whole days. Only the network estimate gives zero weight to
+    classes absent from the draw. The per-minute estimate uses all frames.
     """
-    on_frame = data[data[by].map(lambda cell: shares.get(cell, 0.0) > 0)]
-    groups = [rows for _, rows in on_frame.groupby(cluster)]
+    groups = [rows for _, rows in data.groupby(cluster)]
 
     def shift(rows):
         ones = pd.Series(1.0, index=rows.index)
@@ -142,7 +138,7 @@ def shift_interval(data, by, shares, cluster, numerator, denominator, seed, reps
         picked = rng.integers(0, len(groups), size=len(groups))
         draws.append(shift(pd.concat([groups[i] for i in picked], ignore_index=True)))
     low, high = np.quantile(draws, [0.025, 0.975])
-    return {"estimate": shift(on_frame), "conf_low": low, "conf_high": high}
+    return {"estimate": shift(data), "conf_low": low, "conf_high": high}
 
 
 EARTH_RADIUS_M = 6371000

@@ -234,6 +234,7 @@ def air_readings():
         "itinerary_id",
         "part",
         "captured_at",
+        "field_reading",
         "pm25",
         "co2",
         "co2_qc_pass",
