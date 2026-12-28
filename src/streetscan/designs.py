@@ -87,16 +87,13 @@ def clean_noise(noise):
     One reading was entered twice with minimum and maximum reversed, and two
     rows the rider marked "Duplicate" carry no values.
     """
-    noise = (
-        noise.dropna(subset=["min_db", "max_db"])
-        .drop_duplicates(
-            ["day", "itinerary_id", "latitude", "longitude", "min_db", "max_db"]
-        )
-        .copy()
-    )
+    noise = noise.dropna(subset=["min_db", "max_db"]).copy()
     low = np.minimum(noise["min_db"], noise["max_db"])
     high = np.maximum(noise["min_db"], noise["max_db"])
     noise["min_db"], noise["max_db"] = low, high
+    noise = noise.drop_duplicates(
+        ["day", "itinerary_id", "latitude", "longitude", "min_db", "max_db"]
+    ).copy()
     noise["road_class"] = road_class(noise["road_type"])
     return noise
 
